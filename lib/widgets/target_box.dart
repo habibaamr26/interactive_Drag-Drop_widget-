@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 class TargetBox extends StatelessWidget {
   final int index;
-  final Color? currentColor;
-  final Color targetColor;
+  final Color? currentColor;  // current color if empty=null
+  final Color targetColor;  //right colo
   final Function(Color) onAccept;
   final VoidCallback onRemove;
 
@@ -23,11 +23,6 @@ class TargetBox extends StatelessWidget {
       onAccept: (color) => onAccept(color),
       builder: (context, candidateData, rejectedData) {
         final isHovering = candidateData.isNotEmpty;
-        final isCorrectColor =
-            candidateData.isNotEmpty && candidateData.first == targetColor;
-        final isWrongColor =
-            candidateData.isNotEmpty && candidateData.first != targetColor;
-
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           width: 90,
@@ -36,11 +31,7 @@ class TargetBox extends StatelessWidget {
             color: currentColor ?? targetColor.withOpacity(0.1),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isWrongColor
-                  ? Colors.red
-                  : (isCorrectColor
-                  ? Colors.green
-                  : targetColor.withOpacity(0.3)),
+              color: targetColor.withOpacity(0.5),
               width: isHovering ? 3 : 2,
             ),
             boxShadow: [
